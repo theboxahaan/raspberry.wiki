@@ -1,0 +1,2 @@
+# Wiki
+This wiki basically captures my notes while fiddling around with the `Raspberry Pi 4B`. I will probably rewrite this many times over the course of getting something useful out of this, so bear with me `(ಠ_ಠ)`
