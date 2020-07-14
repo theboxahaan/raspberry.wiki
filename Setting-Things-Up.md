@@ -1,9 +1,19 @@
 
 ## Getting Started
 This wiki basically captures my notes while fiddling around with the `Raspberry Pi 4B`. I will probably rewrite this many times over the course of getting something useful out of it, so bear with `(ಠ_ಠ)`
-|<span>|<span>|
-|--|---|
-| The board in question is a **Raspberry Pi 4 Model B 2GB RAM**<sup>[[1]](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/)</sup>. This time the board is equipped with a `BCM2711 Quad core Cortex-A72 (ARM v8) 64-bit SoC`And they have *very graciously* made some documentation available.<sup>[[2]](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bcm2711/README.md)</sup>. The `BCM2711` contains as mentioned, quad core `Cortex-A72 Arm V8` Based Soc as the processing unit with `64 bit` cores. For the GPU, we have a **new** `32 bit` `VideCore VI 3D`unit clocked at 500MHz, with no documentation available. 👏  Note that at the time of writing, Raspberry Pi OS does not officially have a 64 bit distribution. |<img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Rube_Goldberg%27s_%22Self-Operating_Napkin%22_%28cropped%29.gif">|
+
+<table role="table">
+<thead></thead>
+<tbody>
+<tr>
+<td>The board in question is a <strong>Raspberry Pi 4 Model B 2GB RAM</strong><sup><a href="https://www.raspberrypi.org/products/raspberry-pi-4-model-b/" rel="nofollow">[1]</a></sup>. This time the board is equipped with a <code>BCM2711 Quad core Cortex-A72 (ARM v8) 64-bit SoC</code>And they have <em>very graciously</em> made some documentation available.<sup><a href="https://www.raspberrypi.org/documentation/hardware/raspberrypi/bcm2711/README.md" rel="nofollow">[2]</a></sup>. The <code>BCM2711</code> contains as mentioned, quad core <code>Cortex-A72 Arm V8</code> Based Soc as the processing unit with <code>64 bit</code> cores. For the GPU, we have a <strong>new</strong> <code>32 bit</code> <code>VideCore VI 3D</code>unit clocked at 500MHz, with no documentation available. 👏  Note that at the time of writing, Raspberry Pi OS does not officially have a 64 bit distribution.</td>
+<td><img src="https://camo.githubusercontent.com/ba5c629e646674469c53957fdf1245fb0896beea/68747470733a2f2f75706c6f61642e77696b696d656469612e6f72672f77696b6970656469612f636f6d6d6f6e732f612f61392f527562655f476f6c6462657267253237735f25323253656c662d4f7065726174696e675f4e61706b696e2532325f25323863726f707065642532392e676966" width="428px" height="302px" data-canonical-src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Rube_Goldberg%27s_%22Self-Operating_Napkin%22_%28cropped%29.gif"></td>
+</tr>
+</tbody>
+</table>
+
+
+
 
 ## Installing The Raspbian Image <sup>[[3]](https://www.raspberrypi.org/documentation/installation/installing-images/linux.md)</sup>
 I chose to go with the [`Raspberry Pi OS(32 bit) Lite`](https://www.raspberrypi.org/downloads/raspberry-pi-os/) based on `Debian Buster` at the time, because of its small size. Installing it onto a FAT32 formatted SD Card was fairly straightforward. 
