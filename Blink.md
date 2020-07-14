@@ -1,4 +1,5 @@
-Well let's try to blink the onboard `ACT` led. [@dwelch67](https://github.com/dwelch67/raspberrypi/tree/master/blinker01) did the same thing on the Raspberry Pi with the `BCM2835`SoC and I have referred to his code almost completely.
+Well let's try to blink the onboard `ACT` led. [@dwelch67](https://github.com/dwelch67/raspberrypi/tree/master/blinker01) did the same thing on the Raspberry Pi with the `BCM2835`SoC and I have referred to his code almost completely. The source code files can be found in the repo in the `blink` directory.
+
 The `BCM2835` has its onboard `ACT` led connected to `GPIO16` pin, triggering which, turns on/off the led. 
 > *How do we know that `GPIO16` is the one ?* 
 
@@ -92,7 +93,7 @@ Compile the above program and run it as root (to register a memory map for `/dev
 
 
 ## Baremetal 
-This involves writing a custom `kernel7l.img` file which is very similar to the above program. We would still be using `32 bit low peripheral mode addresses` as that is what the ARM is configured to handle by the VideoCore, *by default*.
+This involves writing a custom `kernel7l.img` file which is very similar to the above program. We'll still be using `32 bit low peripheral mode addresses` as that is what the ARM is configured to handle *by default*. There are two baremetal implementations, both do exactly the same thing, but one partly is written in `ARM asm`  while the other is in `C`. 
 
 
 ## References
