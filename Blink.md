@@ -31,7 +31,10 @@ The following C code is supposed to toggle `GPIO42` on & off by writing to the r
 - Select the appropriate functions for the GPIO pins using the `GPFSEL{n}` registers
 - Set / Clear the pins using `GPSET/GPCLR`
 
-> Do Note that the doc has errors. It lists the `GPIO` register base address as `0x7E21 5000`, which is wrong. The base address is at legacy `OxFE20 0000`
+
+| `Warning` |
+|-----------|
+| Do Note that the doc has errors. It lists the `GPIO` register base address as `0x7E21 5000`, which is wrong. The base address is at low peripheral mode addressed `OxFE20 0000` or legacy `0x7E20 0000`|
 
 ```C
 #include<stdint.h>
