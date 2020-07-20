@@ -4,7 +4,7 @@ This wiki basically captures my notes while fiddling around with the `Raspberry 
 
 > ![](https://upload.wikimedia.org/wikipedia/commons/a/a9/Rube_Goldberg%27s_%22Self-Operating_Napkin%22_%28cropped%29.gif)
 >
-> *Rube Goldberg's Self Operating Napkin(1931)*<sup>[[1]](https://en.wikipedia.org/wiki/File:Rube_Goldberg%27s_%22Self-Operating_Napkin%22_(cropped).gif)</sup>
+> <sub>*Rube Goldberg's Self Operating Napkin(1931)*<sup>[[1]](https://en.wikipedia.org/wiki/File:Rube_Goldberg%27s_%22Self-Operating_Napkin%22_(cropped).gif)</sup></sub>
 
 The board in question is a <strong>Raspberry Pi 4 Model B 2GB RAM</strong><sup><a href="https://www.raspberrypi.org/products/raspberry-pi-4-model-b/" rel="nofollow">[2]</a></sup>. This time the board is equipped with a <code>BCM2711 Quad core Cortex-A72<sup>[[6]](https://en.wikipedia.org/wiki/ARM_Cortex-A72)</sup> (ARM v8) 64-bit SoC</code>And they have <em>very graciously</em> made some documentation available.<sup><a href="https://www.raspberrypi.org/documentation/hardware/raspberrypi/bcm2711/README.md" rel="nofollow">[3]</a></sup>. The <code>BCM2711</code> contains as mentioned, quad core <code>Cortex-A72 Arm V8</code> Based Soc as the processing unit with <code>64 bit</code> cores. For the GPU, we have a <strong>new</strong> <code>32 bit</code> <code>VideCore<sup>[[7]](https://en.wikipedia.org/wiki/VideoCore)</sup> VI 3D</code>unit clocked at 500MHz, with no documentation available. 👏  Note that at the time of writing, Raspberry Pi OS does not officially have a 64 bit distribution.
 
