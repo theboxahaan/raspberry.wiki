@@ -93,8 +93,64 @@ Compile the above program and run it as root (to register a memory map for `/dev
 
 
 ## Baremetal 
-This involves writing a custom `kernel7l.img` file which is very similar to the above program. We'll still be using `32 bit low peripheral mode addresses` as that is what the ARM is configured to handle *by default*. There are two baremetal implementations, both do exactly the same thing, but one partly is written in `ARM asm`  while the other is in `C`. 
+This involves writing a custom `kernel7l.img` file which is very similar to the above program. We'll still be using `32 bit low peripheral mode addresses` as that is what the ARM is configured to handle *by default*. Note that since this time, we will be running our script without a kernel ( our script will be the kernel ) and hence shall need to compile and link it appropriately. I have provided two separate implementations, one discussed below and the other borrowing from [@dwelch67](https://github.com/dwelch67/raspberrypi/tree/master/blinker01)
 
+To compile these examples, I used a cross-compiler from the [ARM Embedded Toolchain](https://developer.arm.com/tools-and-software/open-source-software/developer-tools/gnu-toolchain/gnu-rm/downloads)
+```c
+#define GPIO_BASE 0xFE200000
+#define GPFSEL4 0x4
+#define GPSET1 0x8
+#define GPCLR1 0xB
+
+volatile unsigned int* gpio_base = (unsigned int* )GPIO_BASE;
+volatile unsigned int time;
+
+int main(void) __attribute__((naked));
+int main(void)
+{
+	gpio_base[GPFSEL4] &= ~(7 << 6);
+	gpio_base[GPFSEL4] |= (1 << 6);
+	while(1)
+	{
+		for(time=0; time<50000; time++);
+		gpio_base[GPSET1] = (1 << 10);
+
+		for(time=0; time<50000; time++);
+		gpio_base[GPCLR1] = (1 << 10);
+
+	}
+}
+```
+
+The `Makefile` for the above script is 
+
+```shellscript
+ARMGNU ?= arm-none-eabi
+
+COPS = -nostartfiles -mfloat -abi=hard -mfpu=crypto-neon-fp-armv8 -march=armv8-a+crc -mcpu=cortex-a72
+
+all : kernel7l.img
+
+clean:
+	rm -f *.o
+	rm -f *.bin
+	rm -f *.elf
+	rm -f *.list
+	rm -f *.img
+
+blinker.o : blinker.c
+	$(ARMGNU)-gcc $(COPS) -c blinker.c -o blinker.o
+
+kernel7l.img : blinker.o
+	$(ARMGNU)-ld blinker.o -o blinker.elf
+	$(ARMGNU)-objcopy blinker.elf -O binary kernel7l.img		
+```
+
+Make sure, that the `$PATH` variable has the location of the cross-compiler after which navigate to the directory contating the `Makefile` and execute
+```
+make
+```
+And the `.img` file should compile
 
 ## References
 1. [https://www.raspberrypi.org/app/uploads/2012/04/Raspberry-Pi-Schematics-R1.0.pdf](https://www.raspberrypi.org/app/uploads/2012/04/Raspberry-Pi-Schematics-R1.0.pdf)
